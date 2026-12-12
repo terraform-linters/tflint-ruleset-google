@@ -47,6 +47,30 @@ resource "google_compute_instance" "vm_instance" {
 }`,
 			Expected: helper.Issues{},
 		},
+		{
+			Name: "valid n4a standard type",
+			Content: `
+resource "google_compute_instance" "vm_instance" {
+    machine_type = "n4a-standard-4"
+}`,
+			Expected: helper.Issues{},
+		},
+		{
+			Name: "valid n4a highcpu type",
+			Content: `
+resource "google_compute_instance" "vm_instance" {
+    machine_type = "n4a-highcpu-1"
+}`,
+			Expected: helper.Issues{},
+		},
+		{
+			Name: "valid n4a highmem type",
+			Content: `
+resource "google_compute_instance" "vm_instance" {
+    machine_type = "n4a-highmem-64"
+}`,
+			Expected: helper.Issues{},
+		},
 	}
 
 	rule := NewGoogleComputeInstanceInvalidMachineTypeRule()
