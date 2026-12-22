@@ -18,7 +18,7 @@ workflows:
     '.github/workflows/maintenance.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
-        - 'peter-evans/create-pull-request@v8.1.3'
+        - 'peter-evans/create-pull-request@v8.1.4'
     '.github/workflows/release.yml':
         - 'actions/attest@v4.2.2'
         - 'actions/checkout@v7.0.1'
@@ -45,9 +45,9 @@ dependencies:
         commit: 'sha1-a4f02ab5355a589de60d917a659ce617ed19b3de'
         owner_id: 24697112
         repo_id: 209873006
-    'peter-evans/create-pull-request@v8.1.3':
-        ref: 'v8.1.3'
-        commit: 'sha1-3ffccacd46053766916f087ce41d627c0b8cf2d1'
+    'peter-evans/create-pull-request@v8.1.4':
+        ref: 'v8.1.4'
+        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
         owner_id: 18365890
         repo_id: 197176365
     'terraform-linters/setup-tflint@v6.3.2':
