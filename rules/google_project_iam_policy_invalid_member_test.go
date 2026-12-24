@@ -35,6 +35,38 @@ resource "google_project_iam_policy" "iam_policy" {
 			},
 		},
 		{
+			Name: "multiple invalid members",
+			Content: `
+resource "google_project_iam_policy" "iam_policy" {
+	members = [
+		"jane@example.com",
+		"user:valid@example.com",
+		"john@example.com",
+	]
+}
+`,
+			Expected: helper.Issues{
+				{
+					Rule:    NewGoogleProjectIamPolicyInvalidMemberRule(),
+					Message: "jane@example.com is an invalid member format",
+					Range: hcl.Range{
+						Filename: "resource.tf",
+						Start:    hcl.Pos{Line: 3, Column: 12},
+						End:      hcl.Pos{Line: 7, Column: 3},
+					},
+				},
+				{
+					Rule:    NewGoogleProjectIamPolicyInvalidMemberRule(),
+					Message: "john@example.com is an invalid member format",
+					Range: hcl.Range{
+						Filename: "resource.tf",
+						Start:    hcl.Pos{Line: 3, Column: 12},
+						End:      hcl.Pos{Line: 7, Column: 3},
+					},
+				},
+			},
+		},
+		{
 			Name: "valid member",
 			Content: `
 resource "google_project_iam_policy" "iam_policy" {

@@ -37,6 +37,40 @@ resource "google_project_iam_audit_config" "iam_audit_config" {
 			},
 		},
 		{
+			Name: "multiple invalid members",
+			Content: `
+resource "google_project_iam_audit_config" "iam_audit_config" {
+	audit_log_config {
+		exempted_members = [
+			"jane@example.com",
+			"user:valid@example.com",
+			"john@example.com",
+		]
+	}
+}
+`,
+			Expected: helper.Issues{
+				{
+					Rule:    NewGoogleProjectIamAuditConfigInvalidMemberRule(),
+					Message: "jane@example.com is an invalid member format",
+					Range: hcl.Range{
+						Filename: "resource.tf",
+						Start:    hcl.Pos{Line: 4, Column: 22},
+						End:      hcl.Pos{Line: 8, Column: 4},
+					},
+				},
+				{
+					Rule:    NewGoogleProjectIamAuditConfigInvalidMemberRule(),
+					Message: "john@example.com is an invalid member format",
+					Range: hcl.Range{
+						Filename: "resource.tf",
+						Start:    hcl.Pos{Line: 4, Column: 22},
+						End:      hcl.Pos{Line: 8, Column: 4},
+					},
+				},
+			},
+		},
+		{
 			Name: "valid member",
 			Content: `
 resource "google_project_iam_audit_config" "iam_audit_config" {
