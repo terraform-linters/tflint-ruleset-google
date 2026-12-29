@@ -86,6 +86,48 @@ resource "google_container_node_pool" "primary_preemptible_nodes" {
 }`,
 			Expected: helper.Issues{},
 		},
+		{
+			Name: "valid n4a standard type",
+			Content: `
+resource "google_container_node_pool" "primary_preemptible_nodes" {
+  name       = "my-node-pool"
+  location   = "us-central1"
+  cluster    = google_container_cluster.primary.name
+  node_count = 1
+
+  node_config {
+    preemptible  = true
+    machine_type = "n4a-standard-4"
+
+    oauth_scopes = [
+      "https://www.googleapis.com/auth/logging.write",
+      "https://www.googleapis.com/auth/monitoring",
+    ]
+  }
+}`,
+			Expected: helper.Issues{},
+		},
+		{
+			Name: "valid n4a highcpu type",
+			Content: `
+resource "google_container_node_pool" "primary_preemptible_nodes" {
+  name       = "my-node-pool"
+  location   = "us-central1"
+  cluster    = google_container_cluster.primary.name
+  node_count = 1
+
+  node_config {
+    preemptible  = true
+    machine_type = "n4a-highcpu-1"
+
+    oauth_scopes = [
+      "https://www.googleapis.com/auth/logging.write",
+      "https://www.googleapis.com/auth/monitoring",
+    ]
+  }
+}`,
+			Expected: helper.Issues{},
+		},
 	}
 
 	rule := NewGoogleContainerNodePoolInvalidMachineTypeRule()
