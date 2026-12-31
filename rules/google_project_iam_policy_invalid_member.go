@@ -62,13 +62,14 @@ func (r *GoogleProjectIamPolicyInvalidMemberRule) Check(runner tflint.Runner) er
 		err := runner.EvaluateExpr(attribute.Expr, func(members []string) error {
 			for _, member := range members {
 				if !isValidIAMMemberFormat(member) {
-					return runner.EmitIssue(
+					if err := runner.EmitIssue(
 						r,
 						fmt.Sprintf("%s is an invalid member format", member),
 						attribute.Expr.Range(),
-					)
+					); err != nil {
+						return err
+					}
 				}
-
 			}
 			return nil
 		}, nil)
